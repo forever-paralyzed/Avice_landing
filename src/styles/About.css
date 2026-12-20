@@ -2,6 +2,7 @@
   position: relative;
   min-height: 100vh;
   overflow: hidden;
+  background: var(--bg);
 }
 
 .about-image {
@@ -18,8 +19,8 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(14, 14, 16, 0.08) 35%,
-    rgba(14, 14, 16, 0.4) 100%
+    rgba(8, 9, 10, 0.08) 35%,
+    rgba(8, 9, 10, 0.48) 100%
   );
   content: '';
 }
@@ -44,17 +45,15 @@
 }
 
 .about-ribbon {
-  background: linear-gradient(
-    215deg,
-    rgba(191, 148, 255, 0.6),
-    rgba(76, 29, 149, 0.6)
-  );
+  width: 59.5%;
+  background: rgba(242, 243, 245, 0.05);
   transform: translate(-18px, 12px);
   z-index: 1;
 }
 
 .about-stripe {
-  background: var(--primary);
+  width: 59.5%;
+  background: #fff;
   z-index: 2;
 }
 
@@ -66,7 +65,7 @@
   width: 58%;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, #3b1a7a 0%, #1b0a45 100%);
+  background: var(--bg);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%);
   z-index: 3;
 }
@@ -79,17 +78,19 @@
   margin: 0;
   font-size: clamp(40px, 6vw, 80px);
   line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 .about-desc {
   max-width: 48ch;
-  margin-top: 28px;
-  font-family: 'Segoe UI', Arial, sans-serif;
+  margin-top: 32px;
+  padding-left: 20px;
+  border-left: 2px solid rgba(255, 255, 255, 0.62);
   font-size: clamp(17px, 1.3vw, 20px);
   font-weight: 400;
-  line-height: 1.85;
-  letter-spacing: 0.02em;
-  color: rgba(239, 239, 241, 0.92);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  color: var(--text-secondary);
 }
 
 .about-desc p {
@@ -97,13 +98,18 @@
 }
 
 .about-desc p + p {
-  margin-top: 12px;
+  margin-top: 14px;
+}
+
+.about-desc p:first-child {
+  color: var(--text);
+  font-size: 1.04em;
 }
 
 .about-desc b {
-  color: var(--primary-light);
+  color: #fff;
   font-size: inherit;
-  font-weight: 700;
+  font-weight: 650;
 }
 
 @media (max-width: 800px) {
@@ -113,7 +119,10 @@
   .about-image {
     position: relative;
     width: 100%;
-    height: 45vh;
+    height: clamp(220px, 34vh, 280px);
+  }
+  .about-image img {
+    transform: scale(1);
   }
   .about-ribbon,
   .about-stripe {

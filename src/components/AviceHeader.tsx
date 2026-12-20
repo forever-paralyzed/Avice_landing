@@ -2,6 +2,13 @@ import '../styles/AviceHeader.css';
 import tier30Small from '../assets/30-64.webp';
 import tier30Large from '../assets/30-128.webp';
 
+const navigation = [
+  { label: 'О avice', href: '#about' },
+  { label: 'Герои', href: '#heroes' },
+  { label: 'Клипы', href: '#clips' },
+  { label: 'Соцсети', href: '#socials' },
+];
+
 function Header() {
   return (
     <header className="header">
@@ -18,10 +25,18 @@ function Header() {
         />
       </a>
       <nav className="header-nav" aria-label="Основная навигация">
-        <a href="#about"><span>О avice</span></a>
-        <a href="#heroes"><span>Герои</span></a>
-        <a href="#clips"><span>Клипы</span></a>
-        <a href="#socials"><span>Соцсети</span></a>
+        {navigation.map(({ label, href }) => (
+          <a href={href} key={href}>
+            <span className="header-label">{label}</span>
+            {[1, 2, 3, 4].map((wave) => (
+              <span
+                className={`header-wave header-wave--${wave}`}
+                key={wave}
+                aria-hidden="true"
+              />
+            ))}
+          </a>
+        ))}
       </nav>
     </header>
   );

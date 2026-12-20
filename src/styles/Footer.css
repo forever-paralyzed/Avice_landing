@@ -4,8 +4,8 @@
   gap: 20px;
   min-height: 88px;
   padding: 16px clamp(20px, 5vw, 64px);
-  border-top: 1px solid rgba(191, 148, 255, 0.18);
-  background: #0b0a0d;
+  border-top: 1px solid rgba(242, 243, 245, 0.12);
+  background: #08090a;
   color: var(--muted);
   font-size: 13px;
 }
@@ -42,9 +42,9 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border: 1px solid rgba(191, 148, 255, 0.32);
-  border-radius: 50%;
-  color: var(--primary-light);
+  border: 1px solid rgba(214, 217, 222, 0.28);
+  border-radius: 3px;
+  color: var(--text-secondary);
   font-size: 20px;
   text-decoration: none;
   transition:
@@ -55,13 +55,13 @@
 
 .footer-top:hover {
   transform: translateY(-2px);
-  border-color: var(--primary-light);
-  background: rgba(145, 70, 255, 0.18);
+  border-color: var(--text-secondary);
+  background: var(--surface-raised);
 }
 
 .footer-top:focus-visible,
 .footer-brand:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--text-secondary);
   outline-offset: 4px;
 }
 

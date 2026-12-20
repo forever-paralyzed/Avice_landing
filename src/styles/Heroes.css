@@ -4,13 +4,7 @@
   min-height: 78vh;
   padding: clamp(72px, 10vw, 132px) 24px;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 82% 30%,
-      rgba(107, 53, 177, 0.2),
-      transparent 42%
-    ),
-    linear-gradient(145deg, #111014, #17121f 58%, #0e0e10);
+  background: var(--bg);
 }
 
 .heroes-content {
@@ -32,7 +26,7 @@
 .heroes-carousel:focus-visible {
   outline: 2px solid var(--primary-light);
   outline-offset: 8px;
-  border-radius: 16px;
+  border-radius: 3px;
 }
 
 .heroes-feature {
@@ -40,15 +34,17 @@
   height: clamp(520px, 66vh, 700px);
   box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid rgba(191, 148, 255, 0.24);
-  border-radius: 24px;
-  background: #17121f;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  border: 1px solid #050506;
+  border-radius: 3px;
+  background: var(--bg);
+  box-shadow:
+    0 32px 88px rgba(0, 0, 0, 0.72),
+    0 30px 64px -24px rgba(255, 255, 255, 0.24);
 }
 
 .heroes-feature-slide {
   position: absolute;
-  inset: 0;
+  inset: 8px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 42%);
   align-items: center;
@@ -58,10 +54,11 @@
   overflow: hidden;
   background: linear-gradient(
     110deg,
-    #17121f 0%,
-    #17121f 15%,
-    var(--hero-theme, #381b5d) 100%
+    #08090a 0%,
+    #08090a 18%,
+    color-mix(in srgb, var(--hero-theme, #08090a) 28%, #08090a) 100%
   );
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
 }
 
 .heroes-feature-slide--outgoing {
@@ -121,7 +118,7 @@
   border-radius: 0;
   background: radial-gradient(
     circle at 35% 35%,
-    var(--hero-theme, rgba(191, 148, 255, 0.36)),
+    var(--hero-theme, rgba(242, 243, 245, 0.18)),
     transparent 68%
   );
   color: rgba(239, 239, 241, 0.18);
@@ -134,14 +131,14 @@
 .heroes-feature-art::after {
   position: absolute;
   inset: 24px;
-  border: 1px solid rgba(191, 148, 255, 0.16);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-radius: 50%;
   content: '';
 }
 
 .heroes-feature-art::after {
   inset: 52px;
-  border-color: rgba(191, 148, 255, 0.1);
+  border-color: rgba(242, 243, 245, 0.08);
 }
 
 .heroes-feature-copy {
@@ -151,7 +148,6 @@
   grid-row: 1;
   min-width: 0;
   max-width: 100%;
-  font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 .heroes-feature-label {
@@ -160,15 +156,13 @@
   width: fit-content;
   margin: 0 0 14px;
   padding: 8px 13px;
-  border: 1px solid rgba(191, 148, 255, 0.56);
-  border-radius: 10px;
-  background: rgba(14, 14, 16, 0.58);
-  color: var(--primary-light);
+  border: 0;
+  border-radius: 3px;
+  background: rgba(22, 23, 26, 0.88);
+  color: #d7d9de;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
+  letter-spacing: normal;
 }
 
 .heroes-feature-tier {
@@ -197,12 +191,11 @@
   max-width: 46ch;
   margin: 18px 0 0;
   padding: 16px 20px;
-  border: 1px solid rgba(191, 148, 255, 0.28);
-  border-left: 3px solid var(--primary-light);
-  border-radius: 12px;
-  background: rgba(14, 14, 16, 0.76);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-  color: #efeff1;
+  border: 0;
+  border-left: 3px solid #b7bac0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
   font-size: clamp(17px, 1.45vw, 20px);
   font-weight: 500;
   line-height: 1.75;
@@ -260,7 +253,7 @@
 }
 
 .heroes-arrow:hover .heroes-arrow-image {
-  filter: invert(1) drop-shadow(0 0 5px var(--primary-light));
+  filter: invert(1);
 }
 
 .heroes-arrow--previous:hover .heroes-arrow-image {
@@ -280,9 +273,9 @@
   width: 11px;
   height: 11px;
   padding: 0;
-  border: 1px solid rgba(191, 148, 255, 0.72);
+  border: 1px solid rgba(214, 217, 222, 0.52);
   border-radius: 50%;
-  background: rgba(191, 148, 255, 0.18);
+  background: rgba(214, 217, 222, 0.12);
   cursor: pointer;
   transition:
     width 220ms ease,
@@ -293,9 +286,8 @@
 
 .heroes-dot.is-active {
   width: 30px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--primary-light);
-  box-shadow: 0 0 16px rgba(191, 148, 255, 0.55);
 }
 
 .heroes-dot:focus-visible {
@@ -306,8 +298,7 @@
 @media (prefers-reduced-motion: reduce) {
   .heroes-feature-slide--outgoing,
   .heroes-feature-slide--incoming {
-    animation-duration: 160ms;
-    animation-timing-function: ease-out;
+    animation: none;
   }
 }
 
@@ -340,7 +331,7 @@
   }
 
   .heroes-feature {
-    border-radius: 18px;
+    border-radius: 3px;
     height: clamp(520px, 82vh, 700px);
   }
 
@@ -354,11 +345,12 @@
   }
 
   .heroes-feature-visual {
-    width: 100%;
+    width: 90%;
   }
 
   .heroes-feature-copy {
     padding: 24px 42px 8px;
+    background: rgba(8, 9, 10, 0.76);
   }
 
   .heroes-arrow {

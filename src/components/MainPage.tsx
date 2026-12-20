@@ -26,7 +26,7 @@ function MainPage() {
         <div className="mainPage-stripe" />
         <div className="mainPage-panel">
           <Reveal className="mainPage-text">
-            <p className="mainPage-label">Народный Твич Стример</p>
+            <p className="mainPage-label">Народный Twitch-стример</p>
             <h1>avice</h1>
             <p className="mainPage-desc">(не чсв)</p>
             <div className="mainPage-actions">
